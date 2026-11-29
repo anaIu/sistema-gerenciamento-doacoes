@@ -16,6 +16,7 @@
           <select id="idDoacao">
             <option value="">Selecione uma doação</option>
           </select>
+
           <input type="number" id="quantidade" placeholder="Quantidade" />
           <input type="text" id="destino" placeholder="Destino" />
           <textarea id="observacao" placeholder="Observação"></textarea>
@@ -23,21 +24,54 @@
         </div>
 
         <div class="table-box">
-          <h2>Movimentações</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Tipo</th>
-                <th>Quantidade</th>
-                <th>Destino</th>
-                <th>Data</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+          <h2>Movimentações de estoque</h2>
+
+          <div class="filtros-estoque">
+            <div class="filtro-campo">
+              <label for="pesquisaDestino">Pesquisar destino</label>
+              <input
+                type="search"
+                id="pesquisaDestino"
+                placeholder="Digite o destino"
+              />
+            </div>
+
+            <div class="filtro-campo">
+              <label for="filtroCategoria">Filtrar por categoria</label>
+              <select id="filtroCategoria">
+                <option value="">Todas as categorias</option>
+                <option value="Alimento">Alimento</option>
+                <option value="Roupa">Roupa</option>
+                <option value="Brinquedo">Brinquedo</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="contadorMovimentacoes" aria-live="polite">
+            Carregando movimentações...
+          </p>
+
+          <div class="tabela-estoque">
+            <table id="tabelaMovimentacoes">
+              <thead>
+                <tr>
+                  <th>Categoria</th>
+                  <th>Movimentação</th>
+                  <th>Quantidade</th>
+                  <th>Destino</th>
+                  <th>Responsável</th>
+                  <th>Observação</th>
+                  <th>Data</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </main>
     </div>
+
     <script src="js/main.js"></script>
     <script src="js/validacoes.js"></script>
     <script src="js/modal.js"></script>

@@ -22,7 +22,26 @@ const obterConfiguracaoSSL = () => {
 
 // Cria a conexão com o banco de dados
 // A URL do banco ficará no arquivo .env, por segurança
+const pgTypes = require("pg").types;
+
 const pool = new Pool({
+  types: {
+    getTypeParser(oid, format = "text") {
+      if (oid === 1114 && format === "text") {
+        const interpretarUTC = pgTypes.getTypeParser(1184, "text");
+
+        return (valor) => {
+          if (valor === "infinity" || valor === "-infinity") {
+            return interpretarUTC(valor);
+          }
+
+          return interpretarUTC(valor + "+00");
+        };
+      }
+
+      return pgTypes.getTypeParser(oid, format);
+    },
+  },
   connectionString: process.env.DATABASE_URL,
   ssl: obterConfiguracaoSSL(),
 });

@@ -8,6 +8,9 @@ const usuarioLogado = obterUsuario();
 const podeGerenciarUsuarios =
   usuarioLogado && usuarioLogado.perfil === "Administrador";
 
+document.getElementById("formUsuario").style.display =
+  podeGerenciarUsuarios ? "block" : "none";
+
 async function carregarUsuarios() {
   try {
     const resposta = await fetch("/usuarios", {
@@ -70,6 +73,7 @@ function popularTabela(usuarios) {
 }
 
 function editarUsuario(id) {
+  if (!podeGerenciarUsuarios) return;
   const alvo = usuariosLocais.find((u) => u.id_usuario === id);
   if (!alvo) return;
 
@@ -138,6 +142,7 @@ function validarFormularioUsuario(exigeSenha) {
 }
 
 async function salvarUsuario() {
+  if (!podeGerenciarUsuarios) return;
   if (!validarFormularioUsuario(false)) return;
 
   const usuario = {
@@ -172,6 +177,7 @@ async function salvarUsuario() {
 }
 
 function excluirUsuario(id) {
+  if (!podeGerenciarUsuarios) return;
   exibirModalConfirmacao(
     "Tem certeza que deseja excluir este usuário?",
     async () => {
@@ -202,6 +208,7 @@ function excluirUsuario(id) {
 carregarUsuarios();
 
 async function cadastrarUsuario() {
+  if (!podeGerenciarUsuarios) return;
   if (!validarFormularioUsuario(true)) return;
 
   const usuario = {
@@ -237,6 +244,7 @@ async function cadastrarUsuario() {
 }
 
 async function alterarAtivo(id, ativo) {
+  if (!podeGerenciarUsuarios) return;
   const acao = ativo ? "ativar" : "desativar";
 
   exibirModalConfirmacao(

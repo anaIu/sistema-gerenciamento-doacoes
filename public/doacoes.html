@@ -73,6 +73,39 @@
 
         <div class="table-box">
           <h2>Doações registradas</h2>
+
+          <!-- Pesquisa e filtros da atividade 0005 -->
+          <div class="filtros-doacoes">
+            <div class="filtro-campo">
+              <label for="pesquisaDoador">
+                Pesquisar doador
+              </label>
+              <input
+                type="search"
+                id="pesquisaDoador"
+                placeholder="Digite o nome do doador"
+              />
+            </div>
+
+            <div class="filtro-campo">
+              <label for="filtroTipo">
+                Filtrar por tipo
+              </label>
+              <select id="filtroTipo">
+                <option value="">Todos os tipos</option>
+                <option value="Alimento">Alimento</option>
+                <option value="Roupa">Roupa</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Brinquedo">Brinquedo</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="contadorDoacoes" aria-live="polite">
+            Carregando doações...
+          </p>
+
           <table>
             <thead>
               <tr>
