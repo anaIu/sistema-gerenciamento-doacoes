@@ -16,6 +16,11 @@ const inputObservacao = document.getElementById("observacao");
 const botaoPrincipal = document.getElementById("botaoPrincipal");
 const botaoCancelar = document.getElementById("botaoCancelar");
 
+// Atividade 0005 - Filtros da tabela de doações.
+const pesquisaDoador = document.getElementById("pesquisaDoador");
+const filtroTipo = document.getElementById("filtroTipo");
+const contadorDoacoes = document.getElementById("contadorDoacoes");
+
 // Mostra apenas os campos necessários para o tipo selecionado.
 function atualizarCamposTipo() {
   const dinheiro = selectTipo.value === "Dinheiro";
@@ -80,7 +85,9 @@ async function carregarDoacoes() {
     }
 
     doacoesLocais = await resposta.json();
-    popularTabela(doacoesLocais);
+
+    // Atualiza a tabela mantendo os filtros selecionados.
+    aplicarFiltrosDoacoes();
   } catch (erro) {
     console.error("Erro ao carregar doações:", erro);
     exibirModalErro("Erro ao carregar doações.");
@@ -98,10 +105,29 @@ function formatarValor(valor) {
   });
 }
 
-// Mantém a tabela existente, sem alterar a atividade 0005.
+// Exibe as doações e atualiza o contador.
 function popularTabela(doacoes) {
   const corpo = document.querySelector("table tbody");
   corpo.innerHTML = "";
+
+  contadorDoacoes.textContent =
+    `${doacoes.length} de ${doacoesLocais.length} doações exibidas`;
+
+  if (doacoes.length === 0) {
+    const tr = document.createElement("tr");
+    tr.classList.add("linha-sem-resultados");
+
+    const td = document.createElement("td");
+    td.colSpan = 5;
+
+    td.textContent = doacoesLocais.length === 0
+      ? "Nenhuma doação cadastrada."
+      : "Nenhuma doação encontrada para os filtros selecionados.";
+
+    tr.appendChild(td);
+    corpo.appendChild(tr);
+    return;
+  }
 
   doacoes.forEach((doacao) => {
     const tr = document.createElement("tr");
@@ -120,6 +146,33 @@ function popularTabela(doacoes) {
     corpo.appendChild(tr);
   });
 }
+
+// Filtra as doações pelo nome do doador e pelo tipo.
+function aplicarFiltrosDoacoes() {
+  const pesquisa = pesquisaDoador.value
+    .trim()
+    .toLocaleLowerCase("pt-BR");
+
+  const tipoSelecionado = filtroTipo.value;
+
+  const doacoesFiltradas = doacoesLocais.filter((doacao) => {
+    const nomeDoador = String(doacao.nome_doador ?? "")
+      .toLocaleLowerCase("pt-BR");
+
+    const correspondeNome = nomeDoador.includes(pesquisa);
+
+    const correspondeTipo =
+      !tipoSelecionado || doacao.tipo === tipoSelecionado;
+
+    return correspondeNome && correspondeTipo;
+  });
+
+  popularTabela(doacoesFiltradas);
+}
+
+// Atualiza os resultados enquanto o usuário pesquisa.
+pesquisaDoador.addEventListener("input", aplicarFiltrosDoacoes);
+filtroTipo.addEventListener("change", aplicarFiltrosDoacoes);
 
 // Preenche o formulário para editar uma doação.
 function editarDoacao(id) {
@@ -305,7 +358,7 @@ function excluirDoacao(id) {
 
         if (resposta.ok) {
           exibirModalSucesso(dados.mensagem);
-          carregarDoacoes();
+          await carregarDoacoes();
         } else {
           exibirModalErro(dados.mensagem);
         }
@@ -371,6 +424,7 @@ botaoPrincipal.addEventListener("click", () => {
 
 botaoCancelar.addEventListener("click", cancelarEdicao);
 
+// Eventos dos botões da tabela.
 document.querySelector("table tbody").addEventListener("click", (evento) => {
   const botao = evento.target.closest("button[data-acao]");
   if (!botao) return;
