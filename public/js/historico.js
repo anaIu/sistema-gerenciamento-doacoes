@@ -2,7 +2,9 @@ verificarAutenticacao();
 
 function formatarData(data) {
   const dataObj = new Date(data);
-  return dataObj.toLocaleDateString("pt-BR");
+  return dataObj.toLocaleDateString("pt-BR", {
+    timeZone: "America/Sao_Paulo"
+  });
 }
 
 async function carregarHistorico() {
