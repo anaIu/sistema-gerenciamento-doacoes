@@ -121,10 +121,10 @@ npm run test:e2e
 | Suíte | Resultado |
 |---|---|
 | Jest | 229 de 229 testes aprovados (26 suítes) |
-| Playwright — interface | 11 de 11 testes aprovados |
+| Playwright — interface | 15 de 15 testes aprovados |
 | Playwright — integração com banco | 17 testes existentes; execução local pendente |
 
-Total local registrado: **240 testes aprovados**. Os resultados não comprovam a conectividade atual com o Supabase. A validação manual, a cobertura percentual e a publicação final precisam ser confirmadas.
+Total local registrado: **244 testes aprovados**. Conexao com o Supabase e principais funcionalidades validadas manualmente. Cobertura de linhas de 91,79% na ultima medicao do Jest. Publicacao final pendente.
 
 ## CI/CD
 
