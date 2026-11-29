@@ -1,0 +1,134 @@
+/* Atividade 0007 - Tela de perfil */
+
+.perfil-page {
+  min-width: 0;
+}
+
+.perfil-titulo {
+  margin-bottom: 25px;
+}
+
+.perfil-titulo h1 {
+  color: #1f3a5f;
+  margin-bottom: 8px;
+}
+
+.perfil-titulo p,
+.perfil-descricao {
+  color: #666;
+  font-size: 14px;
+}
+
+.perfil-page .form-box {
+  max-width: 1000px;
+  padding: 30px;
+}
+
+.perfil-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.perfil-avatar {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #1f3a5f;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.perfil-cabecalho h2,
+.perfil-page #editBox h2 {
+  color: #1f3a5f;
+}
+
+.perfil-cabecalho p {
+  color: #666;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.perfil-subtitulo {
+  color: #1f3a5f;
+  margin: 25px 0 15px;
+  font-size: 18px;
+}
+
+.perfil-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.perfil-dado {
+  background-color: #f4f6f9;
+  border: 1px solid #e5e7eb;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.perfil-dado strong {
+  display: block;
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.perfil-dado span {
+  display: block;
+  color: #1f3a5f;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.perfil-descricao {
+  margin: 10px 0 25px;
+}
+
+.perfil-campo label {
+  display: block;
+  color: #1f3a5f;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.perfil-campo input {
+  margin-bottom: 0;
+}
+
+.perfil-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.perfil-cancelar {
+  background-color: #e5e7eb;
+  color: #333;
+}
+
+.perfil-cancelar:hover {
+  background-color: #d1d5db;
+}
+
+@media (max-width: 900px) {
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-page .form-box {
+    padding: 20px;
+  }
+}
