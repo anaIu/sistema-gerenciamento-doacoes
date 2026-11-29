@@ -302,3 +302,33 @@ th {
 .usuario-menu .dropdown a:hover {
   background-color: #eef3f8;
 }
+/* Filtros da tabela de doações */
+.filtros-doacoes {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.filtro-campo {
+  flex: 1;
+  min-width: 220px;
+}
+
+.filtro-campo label {
+  display: block;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+#contadorDoacoes {
+  margin-top: 5px;
+  color: #666;
+  font-size: 14px;
+}
+
+.linha-sem-resultados td {
+  text-align: center;
+  color: #666;
+  padding: 25px;
+}
