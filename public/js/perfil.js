@@ -1,7 +1,5 @@
-
 verificarAutenticacao();
 aplicarMascara("telefone", mascaraTelefone);
-aplicarMascara("cpf", mascaraCpf);
 
 let perfil = null;
 
@@ -19,17 +17,24 @@ async function carregarPerfil() {
 
     perfil = await resposta.json();
 
-    document.getElementById("infoNome").textContent = perfil.usuario.nome;
-    document.getElementById("infoEmail").textContent = perfil.usuario.email;
-    document.getElementById("infoCpf").textContent =
-      mascaraCpf(perfil.usuario.cpf) || "-";
+    document.getElementById("infoNome").textContent =
+      perfil.usuario.nome;
+
+    document.getElementById("infoEmail").textContent =
+      perfil.usuario.email;
+
     document.getElementById("infoTelefone").textContent =
       mascaraTelefone(perfil.usuario.telefone) || "-";
-    document.getElementById("infoPerfil").textContent = perfil.usuario.perfil;
+
+    document.getElementById("infoPerfil").textContent =
+      perfil.usuario.perfil;
+
     document.getElementById("infoOrganizacao").textContent =
       perfil.organizacao.nome;
+
     document.getElementById("infoCnpj").textContent =
       mascaraCnpj(perfil.organizacao.cnpj) || "-";
+
   } catch (erro) {
     console.error("Erro ao carregar perfil:", erro);
     exibirModalErro("Erro ao carregar perfil.");
@@ -39,12 +44,14 @@ async function carregarPerfil() {
 function editarPerfil() {
   if (!perfil) return;
 
-  document.getElementById("nome").value = perfil.usuario.nome;
-  document.getElementById("email").value = perfil.usuario.email;
+  document.getElementById("nome").value =
+    perfil.usuario.nome;
+
+  document.getElementById("email").value =
+    perfil.usuario.email;
+
   document.getElementById("telefone").value =
     mascaraTelefone(perfil.usuario.telefone) || "";
-  document.getElementById("cpf").value =
-    mascaraCpf(perfil.usuario.cpf) || "";
 
   document.getElementById("infoBox").style.display = "none";
   document.getElementById("editBox").style.display = "block";
@@ -59,17 +66,17 @@ function validarFormularioPerfil() {
   const nome = document.getElementById("nome").value.trim();
   const email = document.getElementById("email").value.trim();
   const telefone = document.getElementById("telefone").value.trim();
-  const cpf = document.getElementById("cpf").value.trim();
 
   const erros = [];
 
   if (!nome) erros.push("Informe o nome");
-  if (!validarEmail(email)) erros.push("Informe um e-mail válido");
+
+  if (!validarEmail(email)) {
+    erros.push("Informe um e-mail válido");
+  }
+
   if (telefone && !validarTelefone(telefone)) {
     erros.push("Informe um telefone válido");
-  }
-  if (cpf && !validarCPF(cpf)) {
-    erros.push("Informe um CPF válido");
   }
 
   if (erros.length) {
@@ -80,12 +87,19 @@ function validarFormularioPerfil() {
 }
 
 async function salvarPerfil() {
-  if (!validarFormularioPerfil()) return;
+  if (!perfil || !validarFormularioPerfil()) return;
 
   const nome = document.getElementById("nome").value.trim();
   const email = document.getElementById("email").value.trim();
   const telefone = document.getElementById("telefone").value.trim();
-  const cpf = document.getElementById("cpf").value.trim();
+
+  // Preserva o CPF cadastrado sem exibi-lo na interface.
+  if (!Object.prototype.hasOwnProperty.call(perfil.usuario, "cpf")) {
+    exibirModalErro("Não foi possível carregar todos os dados do perfil.");
+    return;
+  }
+
+  const cpf = perfil.usuario.cpf;
 
   try {
     const resposta = await fetch("/perfil", {
@@ -94,7 +108,12 @@ async function salvarPerfil() {
         "Content-Type": "application/json",
         Authorization: `Bearer ${obterToken()}`,
       },
-      body: JSON.stringify({ nome, email, cpf, telefone }),
+      body: JSON.stringify({
+        nome,
+        email,
+        cpf,
+        telefone
+      }),
     });
 
     const dados = await resposta.json();
@@ -105,7 +124,6 @@ async function salvarPerfil() {
       if (usuarioLogado) {
         usuarioLogado.nome = nome;
         usuarioLogado.email = email;
-        usuarioLogado.cpf = cpf;
         usuarioLogado.telefone = telefone;
 
         localStorage.setItem(
@@ -116,10 +134,12 @@ async function salvarPerfil() {
 
       exibirModalSucesso(dados.mensagem);
       cancelarEdicao();
-      carregarPerfil();
+      await carregarPerfil();
+
     } else {
       exibirModalErro(dados.mensagem);
     }
+
   } catch (erro) {
     console.error("Erro ao salvar perfil:", erro);
     exibirModalErro("Erro ao salvar perfil.");
@@ -130,7 +150,6 @@ document
   .getElementById("botaoEditar")
   .addEventListener("click", editarPerfil);
 
-// Confirmação antes de salvar alterações no perfil
 document
   .getElementById("botaoSalvarPerfil")
   .addEventListener("click", () => {
